@@ -23,6 +23,12 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools: '11.0'
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
 
       - name: Build APK
         run: |
@@ -42,4 +48,5 @@ jobs:
         with:
           name: app-debug-apk
           path: "**/app/build/outputs/apk/debug/*.apk"
+          
           
